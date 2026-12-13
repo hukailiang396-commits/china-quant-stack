@@ -1,0 +1,15 @@
+# credentials — never commit
+ctp.env
+**/ctp.env
+
+# runtime data
+ticks/
+flow/
+*.log
+latest.json
+main.json
+
+# python
+venv/
+__pycache__/
+*.pyc

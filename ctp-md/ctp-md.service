@@ -1,0 +1,22 @@
+[Unit]
+Description=CTP 行情采集（MdApi only，订阅 SA/JD/BU/AU/SC 行情写 tick）
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# 按实际安装路径调整下面三处
+WorkingDirectory=/opt/china-quant-stack/ctp-md
+ExecStart=/opt/china-quant-stack/ctp-md/run.sh
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:/opt/china-quant-stack/ctp-md/collector.log
+StandardError=append:/opt/china-quant-stack/ctp-md/collector.log
+# 凭证全部来自 EnvironmentFile，本文件不含任何凭证值。
+# EnvironmentFile 前的 "-" 表示文件缺失时不报错；缺凭证时采集器会直接退出并记日志。
+EnvironmentFile=-/opt/china-quant-stack/ctp-md/ctp.env
+
+[Install]
+WantedBy=multi-user.target
